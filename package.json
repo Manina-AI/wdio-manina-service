@@ -1,0 +1,79 @@
+{
+  "name": "wdio-manina-service",
+  "version": "0.1.0",
+  "description": "Find and tap elements in WebdriverIO + Appium tests by describing them in plain language: await driver.maninaTap('blue Login button'). Runs client side, so it works on cloud device farms. Powered by the Manina phone-use model.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "webdriverio": "^8.0.0 || ^9.0.0 || ^10.0.0"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pngjs": "^6.0.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "webdriverio": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "wdio-plugin",
+    "wdio-service",
+    "webdriverio",
+    "appium",
+    "mobile-testing",
+    "ios",
+    "android",
+    "locator",
+    "ai",
+    "visual-testing",
+    "gui-grounding",
+    "manina",
+    "test-automation",
+    "device-farm",
+    "computer-vision",
+    "flutter",
+    "webview"
+  ],
+  "homepage": "https://manina.ai/llm?ref=npm-wdio-service",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manina-AI/wdio-manina-service.git"
+  },
+  "bugs": "https://github.com/Manina-AI/wdio-manina-service/issues",
+  "license": "MIT",
+  "author": "Manina AI <i@manina.ai>"
+}

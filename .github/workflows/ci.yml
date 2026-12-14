@@ -1,0 +1,37 @@
+name: ci
+
+# Unit tests with the Manina API mocked and a fake Appium server, on each supported WebdriverIO major.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { webdriverio: 8, node: 20 }
+          - { webdriverio: 9, node: 20 }
+          - { webdriverio: 10, node: 22 }
+    name: webdriverio ${{ matrix.webdriverio }} / node ${{ matrix.node }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - if: matrix.webdriverio != 10
+        run: npm install --no-save webdriverio@${{ matrix.webdriverio }}
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: ESM and CommonJS entry points load
+        run: |
+          node --input-type=module -e "import S, { registerManina } from 'wdio-manina-service'; if (typeof S !== 'function' || typeof registerManina !== 'function') process.exit(1)"
+          node -e "const m = require('wdio-manina-service'); if (typeof m.default !== 'function' || typeof m.registerManina !== 'function') process.exit(1)"
