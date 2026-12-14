@@ -1,4 +1,5 @@
 // A fake Appium server (just the WebDriver endpoints the service uses) and a fake Manina API.
+import { randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import { PNG } from 'pngjs'
 import { remote } from 'webdriverio'
@@ -31,6 +32,7 @@ export interface Driver {
 
 export async function fakeAppium(phone: Phone): Promise<Driver> {
     const shots = new Map<number, string>()
+    const sessionId = randomUUID() // unique: WebdriverIO 9 refuses commands for an id it has seen deleted
     const d: Driver = { url: '', port: 0, phone, calls: [], shade: 200, close: async () => {} }
     const server: Server = createServer((req, res) => {
         let raw = ''
@@ -41,7 +43,7 @@ export async function fakeAppium(phone: Phone): Promise<Driver> {
             d.calls.push({ method: req.method!, path, body })
             const send = (value: unknown) => { res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ value })) }
             if (req.method === 'POST' && req.url === '/session') {
-                return send({ sessionId: 's1', capabilities: { platformName: phone.platform, 'appium:automationName': phone.platform === 'iOS' ? 'XCUITest' : 'UiAutomator2' } })
+                return send({ sessionId, capabilities: { platformName: phone.platform, 'appium:automationName': phone.platform === 'iOS' ? 'XCUITest' : 'UiAutomator2' } })
             }
             if (path === '/screenshot') {
                 if (!shots.has(d.shade)) shots.set(d.shade, png(phone.shot.width, phone.shot.height, d.shade))
