@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "targets": 16,
+    "selector": {
+      "right": 7,
+      "wrong": 0,
+      "impossible": 9
+    },
+    "manina": {
+      "right": 16,
+      "wrong": 0,
+      "not found": 0
+    },
+    "latencyMs": {
+      "wholeLocate": {
+        "median": 1739,
+        "p90": 2359
+      },
+      "locateRoundTrip": {
+        "median": 1540,
+        "p90": 2120
+      },
+      "server": {
+        "median": 143,
+        "p90": 149
+      }
+    },
+    "calls": 16,
+    "costUsd": 0.0048
+  },
+  "results": [
+    {
+      "id": "terms-link",
+      "name": "Test page: \"Terms of Service\" link inside a sentence",
+      "kind": "web link in text",
+      "selector": "impossible",
+      "selectorNote": "not found",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1763,
+        "locate": 1562,
+        "server": 154
+      },
+      "description": "Terms of Service link",
+      "selectorUsed": "~Terms of Service"
+    },
+    {
+      "id": "privacy-link",
+      "name": "Test page: \"Privacy Policy\" link inside a sentence",
+      "kind": "web link in text",
+      "selector": "impossible",
+      "selectorNote": "not found",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1739,
+        "locate": 1540,
+        "server": 142
+      },
+      "description": "Privacy Policy link",
+      "selectorUsed": "~Privacy Policy"
+    },
+    {
+      "id": "continue-button",
+      "name": "Test page: Continue button",
+      "kind": "web, labelled",
+      "selector": "impossible",
+      "selectorNote": "not found",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1627,
+        "locate": 1439,
+        "server": 145
+      },
+      "description": "blue Continue button",
+      "selectorUsed": "android=new UiSelector().text(\"Continue\")"
+    },
+    {
+      "id": "icon-heart",
+      "name": "Test page: heart icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1735,
+        "locate": 1544,
+        "server": 147
+      },
+      "description": "heart icon in the top bar",
+      "selectorUsed": null
+    },
+    {
+      "id": "icon-share",
+      "name": "Test page: share icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1360,
+        "locate": 1192,
+        "server": 143
+      },
+      "description": "share icon in the top bar",
+      "selectorUsed": null
+    },
+    {
+      "id": "icon-trash",
+      "name": "Test page: trash icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1535,
+        "locate": 1355,
+        "server": 140
+      },
+      "description": "trash can icon in the top bar",
+      "selectorUsed": null
+    },
+    {
+      "id": "canvas-purple",
+      "name": "Canvas page: purple fruit",
+      "kind": "canvas",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1627,
+        "locate": 1442,
+        "server": 143
+      },
+      "description": "purple fruit",
+      "selectorUsed": null
+    },
+    {
+      "id": "canvas-green",
+      "name": "Canvas page: green fruit",
+      "kind": "canvas",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1562,
+        "locate": 1390,
+        "server": 142
+      },
+      "description": "green fruit",
+      "selectorUsed": null
+    },
+    {
+      "id": "canvas-bar",
+      "name": "Canvas chart: Wed bar",
+      "kind": "canvas chart",
+      "selector": "impossible",
+      "selectorNote": "no node: the page exposes no element for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2299,
+        "locate": 2120,
+        "server": 142
+      },
+      "description": "the tallest bar in the Visits per day chart",
+      "selectorUsed": null
+    },
+    {
+      "id": "settings-notifications",
+      "name": "Settings: Notifications row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2359,
+        "locate": 2076,
+        "server": 149
+      },
+      "description": "Notifications",
+      "selectorUsed": "android=new UiSelector().text(\"Notifications\")"
+    },
+    {
+      "id": "settings-display",
+      "name": "Settings: Display & touch row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2051,
+        "locate": 1843,
+        "server": 143
+      },
+      "description": "Display & touch",
+      "selectorUsed": "android=new UiSelector().text(\"Display & touch\")"
+    },
+    {
+      "id": "settings-search",
+      "name": "Settings: search bar",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2461,
+        "locate": 2166,
+        "server": 144
+      },
+      "description": "Search Settings bar at the top",
+      "selectorUsed": "android=new UiSelector().text(\"Search Settings\")"
+    },
+    {
+      "id": "clock-timer",
+      "name": "Clock: Timers tab",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2175,
+        "locate": 1914,
+        "server": 143
+      },
+      "description": "Timers tab at the bottom",
+      "selectorUsed": "~Timers"
+    },
+    {
+      "id": "clock-stopwatch",
+      "name": "Clock: Stopwatch tab",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1763,
+        "locate": 1480,
+        "server": 148
+      },
+      "description": "Stopwatch tab at the bottom",
+      "selectorUsed": "~Stopwatch"
+    },
+    {
+      "id": "clock-add-city",
+      "name": "Clock: round + button (icon only, labelled \"Add city\")",
+      "kind": "native icon, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1547,
+        "locate": 1340,
+        "server": 140
+      },
+      "description": "round plus button",
+      "selectorUsed": "~Add city"
+    },
+    {
+      "id": "clock-more",
+      "name": "Clock: three-dot menu (icon only, labelled \"More options\")",
+      "kind": "native icon, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 1712,
+        "locate": 1500,
+        "server": 141
+      },
+      "description": "three dots menu at the top right",
+      "selectorUsed": "~More options"
+    }
+  ]
+}

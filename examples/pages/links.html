@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up</title>
+<style>body{font:18px system-ui,sans-serif;margin:24px}a{color:#1a5fd0}h1{font-size:26px}.box{border:1px solid #ccc;border-radius:12px;padding:16px}</style>
+<h1 id="page">Create account</h1>
+<div class="box" id="form">
+<p>Email<br><input style="width:90%;font-size:18px" placeholder="you@example.com"></p>
+<p><input type="checkbox"> By continuing you agree to the <a href="#terms">Terms of Service</a> and the <a href="#privacy">Privacy Policy</a> of this demo app.</p>
+<button onclick="location.hash = 'continued'" style="font-size:18px;padding:10px 24px;background:#1a5fd0;color:#fff;border:0;border-radius:8px">Continue</button>
+</div>
+<script>
+const show = () => { const h = location.hash.slice(1); document.getElementById('page').textContent = h === 'terms' ? 'Terms of Service page' : h === 'privacy' ? 'Privacy Policy page' : h === 'continued' ? 'Continued' : 'Create account'; document.getElementById('form').style.display = h ? 'none' : '' }
+addEventListener('hashchange', show); show()
+</script>

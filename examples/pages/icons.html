@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolbar</title>
+<style>body{font:18px system-ui,sans-serif;margin:0}.bar{display:flex;justify-content:space-around;background:#222;padding:14px 0}.bar div{width:44px;height:44px;display:flex;align-items:center;justify-content:center}svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2}#out{margin:24px;font-size:24px}</style>
+<div class="bar">
+<div onclick="hit('search')"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><line x1="15" y1="15" x2="22" y2="22"/></svg></div>
+<div onclick="hit('heart')"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></div>
+<div onclick="hit('share')"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.7" x2="15.4" y2="6.3"/><line x1="8.6" y1="13.3" x2="15.4" y2="17.7"/></svg></div>
+<div onclick="hit('trash')"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></div>
+</div>
+<p id="out">Nothing pressed</p>
+<script>function hit(n) { document.getElementById('out').textContent = 'Pressed ' + n; location.hash = 'pressed-' + n }</script>
