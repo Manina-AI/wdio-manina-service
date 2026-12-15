@@ -20,11 +20,15 @@ const here = dirname(fileURLToPath(import.meta.url))
 const targetsFile = resolve(process.argv[2] || join(here, 'targets-emulator.mjs'))
 const out = resolve(process.argv[3] || 'benefit')
 mkdirSync(out, { recursive: true })
-const { targets, capabilities = {} } = await import(pathToFileURL(targetsFile).href)
+const { targets, capabilities = {}, setup, teardown, redact } = await import(pathToFileURL(targetsFile).href)
 
 // Serve examples/pages on the phone's localhost:23517.
+// The test pages report each tap to /hit?h=<what>, so a tap is judged the same way in every browser.
 const PORT = 23517
+const hits = []
 const server = createServer((req, res) => {
+    const url = new URL(req.url, 'http://x')
+    if (url.pathname === '/hit') { hits.push(url.searchParams.get('h')); return res.writeHead(204).end() }
     try {
         const file = join(here, 'pages', new URL(req.url, 'http://x').pathname.replace(/^\/+/, '') || 'index.html')
         const body = readFileSync(file)
@@ -32,7 +36,8 @@ const server = createServer((req, res) => {
     } catch { res.writeHead(404).end() }
 })
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r))
-execFileSync('adb', ['reverse', `tcp:${PORT}`, `tcp:${PORT}`])
+const adb = (...a) => execFileSync('adb', [...(process.env.ANDROID_SERIAL ? ['-s', process.env.ANDROID_SERIAL] : []), ...a], { encoding: 'utf8' })
+adb('reverse', `tcp:${PORT}`, `tcp:${PORT}`)
 
 const driver = await remote({
     hostname: '127.0.0.1', port: Number(process.env.APPIUM_PORT || 4723), logLevel: 'warn', waitforTimeout: 2000,
@@ -45,11 +50,17 @@ registerManina(driver)
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const page = (name) => `http://127.0.0.1:${PORT}/${name}`
-const ctx = { driver, page, sleep, source: () => driver.getPageSource() }
+const ctx = { driver, page, sleep, adb, hits, source: () => driver.getPageSource() }
 
 /** Save the screen as a 360 px wide JPEG, with a red box drawn on it when given (in screenshot pixels). */
 async function save(file, box) {
     const png = PNG.sync.read(Buffer.from(await driver.takeScreenshot(), 'base64'))
+    // Black out what the targets file names as private on this screen (account names, network names).
+    for (const [x1, y1, x2, y2] of redact ? redact(await driver.getPageSource()) : []) {
+        for (let y = Math.max(0, y1); y < Math.min(png.height, y2); y++) {
+            for (let x = Math.max(0, x1); x < Math.min(png.width, x2); x++) png.data.fill(0, (y * png.width + x) * 4, (y * png.width + x) * 4 + 3)
+        }
+    }
     if (box) {
         const t = Math.max(4, Math.round(png.width / 180))
         const [x1, y1, x2, y2] = box.map(Math.round)
@@ -85,6 +96,7 @@ async function settle() {
 
 // Finished rows are kept in rows.jsonl, so a run that stops (a driver crash, a lost device) resumes where it was.
 const rowsFile = join(out, 'rows.jsonl')
+await setup?.(ctx)
 const done = existsSync(rowsFile) ? readFileSync(rowsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []
 try {
 for (const t of targets) {
@@ -93,6 +105,7 @@ for (const t of targets) {
     // Before: the selector.
     await t.open(ctx)
     await settle()
+    hits.length = 0
     if (!t.selector) {
         row.selector = 'impossible'
         row.selectorNote = t.why
@@ -111,6 +124,7 @@ for (const t of targets) {
     // After: the description.
     await t.open(ctx)
     await settle()
+    hits.length = 0
     const scale = (await driver.getWindowRect()).width / PNG.sync.read(Buffer.from(await driver.takeScreenshot(), 'base64')).width
     const t0 = Date.now()
     const hit = await driver.maninaLocate(t.description)
@@ -140,6 +154,7 @@ for (const t of targets) {
     await t.close?.(ctx)
 }
 } finally {
+    await teardown?.(ctx)
     await driver.deleteSession().catch(() => {})
     server.close()
 }

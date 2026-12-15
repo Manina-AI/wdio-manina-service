@@ -1,0 +1,298 @@
+{
+  "summary": {
+    "targets": 17,
+    "selector": {
+      "right": 9,
+      "wrong": 1,
+      "impossible": 7
+    },
+    "manina": {
+      "right": 16,
+      "wrong": 1,
+      "not found": 0
+    },
+    "latencyMs": {
+      "wholeLocate": {
+        "median": 2987,
+        "p90": 3578
+      },
+      "locateRoundTrip": {
+        "median": 1458,
+        "p90": 1791
+      },
+      "server": {
+        "median": 146,
+        "p90": 161
+      }
+    },
+    "calls": 17,
+    "costUsd": 0.0051
+  },
+  "results": [
+    {
+      "id": "terms-link",
+      "name": "Test page: \"Terms of Service\" link inside a sentence",
+      "kind": "web link in text",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 5040,
+        "locate": 2575,
+        "server": 566
+      },
+      "description": "Terms of Service link",
+      "selectorUsed": "android=new UiSelector().text(\"Terms of Service\")"
+    },
+    {
+      "id": "privacy-link",
+      "name": "Test page: \"Privacy Policy\" link inside a sentence",
+      "kind": "web link in text",
+      "selector": "wrong",
+      "calls": 1,
+      "manina": "wrong",
+      "ms": {
+        "wall": 3412,
+        "locate": 1414,
+        "server": 143
+      },
+      "description": "Privacy Policy link",
+      "selectorUsed": "android=new UiSelector().text(\"Privacy Policy\")"
+    },
+    {
+      "id": "continue-button",
+      "name": "Test page: Continue button",
+      "kind": "web, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 3419,
+        "locate": 1458,
+        "server": 142
+      },
+      "description": "blue Continue button",
+      "selectorUsed": "android=new UiSelector().text(\"Continue\")"
+    },
+    {
+      "id": "icon-heart",
+      "name": "Test page: heart icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2918,
+        "locate": 1227,
+        "server": 146
+      },
+      "description": "heart icon in the top bar",
+      "selectorUsed": "(//android.webkit.WebView//android.view.View[@clickable=\"true\"])[2]",
+      "positional": true
+    },
+    {
+      "id": "icon-share",
+      "name": "Test page: share icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2938,
+        "locate": 1435,
+        "server": 142
+      },
+      "description": "share icon in the top bar",
+      "selectorUsed": "(//android.webkit.WebView//android.view.View[@clickable=\"true\"])[3]",
+      "positional": true
+    },
+    {
+      "id": "icon-trash",
+      "name": "Test page: trash icon in the toolbar (no label)",
+      "kind": "web icon-only",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2987,
+        "locate": 1361,
+        "server": 143
+      },
+      "description": "trash can icon in the top bar",
+      "selectorUsed": "(//android.webkit.WebView//android.view.View[@clickable=\"true\"])[4]",
+      "positional": true
+    },
+    {
+      "id": "canvas-purple",
+      "name": "Canvas page: purple fruit",
+      "kind": "canvas",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 3357,
+        "locate": 1451,
+        "server": 147
+      },
+      "description": "purple fruit",
+      "selectorUsed": null
+    },
+    {
+      "id": "canvas-green",
+      "name": "Canvas page: green fruit",
+      "kind": "canvas",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 3578,
+        "locate": 1638,
+        "server": 148
+      },
+      "description": "green fruit",
+      "selectorUsed": null
+    },
+    {
+      "id": "canvas-bar",
+      "name": "Canvas chart: tallest bar (Wed)",
+      "kind": "canvas chart",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2810,
+        "locate": 1392,
+        "server": 142
+      },
+      "description": "the tallest bar in the Visits per day chart",
+      "selectorUsed": null
+    },
+    {
+      "id": "game-pause",
+      "name": "Canvas game: pause icon in the HUD",
+      "kind": "canvas game icon",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2910,
+        "locate": 1407,
+        "server": 147
+      },
+      "description": "pause button at the top right of the game",
+      "selectorUsed": null
+    },
+    {
+      "id": "game-settings",
+      "name": "Canvas game: gear icon in the HUD",
+      "kind": "canvas game icon",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2907,
+        "locate": 1533,
+        "server": 145
+      },
+      "description": "gear icon at the top right of the game",
+      "selectorUsed": null
+    },
+    {
+      "id": "game-coin",
+      "name": "Canvas game: gold coin",
+      "kind": "canvas game",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2991,
+        "locate": 1527,
+        "server": 161
+      },
+      "description": "gold coin",
+      "selectorUsed": null
+    },
+    {
+      "id": "game-play",
+      "name": "Canvas game: PLAY button",
+      "kind": "canvas game",
+      "selector": "impossible",
+      "selectorNote": "drawn on a canvas: no element exists for it",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 3295,
+        "locate": 1791,
+        "server": 144
+      },
+      "description": "PLAY button",
+      "selectorUsed": null
+    },
+    {
+      "id": "settings-wallpaper",
+      "name": "Settings: 壁纸与个性化 row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2734,
+        "locate": 1506,
+        "server": 148
+      },
+      "description": "壁纸与个性化",
+      "selectorUsed": "android=new UiSelector().text(\"壁纸与个性化\")"
+    },
+    {
+      "id": "settings-lock-screen",
+      "name": "Settings: 锁屏 row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 3557,
+        "locate": 1771,
+        "server": 149
+      },
+      "description": "锁屏",
+      "selectorUsed": "android=new UiSelector().text(\"锁屏\")"
+    },
+    {
+      "id": "settings-notifications",
+      "name": "Settings: 通知与状态栏 row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2703,
+        "locate": 1516,
+        "server": 142
+      },
+      "description": "通知与状态栏",
+      "selectorUsed": "android=new UiSelector().text(\"通知与状态栏\")"
+    },
+    {
+      "id": "settings-home-screen",
+      "name": "Settings: 桌面 row",
+      "kind": "native, labelled",
+      "selector": "right",
+      "calls": 1,
+      "manina": "right",
+      "ms": {
+        "wall": 2903,
+        "locate": 1402,
+        "server": 147
+      },
+      "description": "桌面",
+      "selectorUsed": "android=new UiSelector().text(\"桌面\")"
+    }
+  ]
+}

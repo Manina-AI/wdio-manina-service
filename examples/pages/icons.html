@@ -9,3 +9,4 @@
 </div>
 <p id="out">Nothing pressed</p>
 <script>function hit(n) { document.getElementById('out').textContent = 'Pressed ' + n; location.hash = 'pressed-' + n }</script>
+<script>addEventListener('hashchange', () => fetch('/hit?h=' + encodeURIComponent(location.hash.slice(1))).catch(() => {}))</script>

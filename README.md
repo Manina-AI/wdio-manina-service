@@ -154,7 +154,7 @@ Android 16 emulator (1080 x 2400), Appium 3 with UiAutomator2, WebdriverIO 10, t
 - `maninaTap('Cancel button')` closed a keyboard tutorial sheet that covered the search field; `$('manina=Search settings text field at the top').setValue('wifi')` typed into it.
 - `maninaAct('Open Settings and open the Display & touch page')` from the Home screen took 4 steps (open Settings, wait, tap Display & touch, done) and ended on that page.
 
-Selector vs description, 16 targets on the same emulator ([test report](docs/test-report.md)): Manina tapped the right thing on 16; selectors were right on the 7 labelled native targets and could not reach the 9 web-page and canvas targets (Chrome exposes the page as a single node). Real-phone results: pending.
+Selector vs description, 16 targets on the same emulator ([test report](docs/test-report.md)): Manina tapped the right thing on 16; selectors were right on the 7 labelled native targets and could not reach the 9 web-page and canvas targets (Chrome exposes the page as a single node). On our Android 13 test phone (17 targets, [test report](docs/test-report.md#real-phone)): Manina was right on 16 and wrong on 1, a link that wraps onto two lines, where the text selector was wrong too; selectors were right on 9 (3 only by position) and could not reach the 7 canvas targets. Model time median 146 ms per locate; the round trip from our machine in Asia had a median of 1.5 s.
 
 The unit tests run every command against a fake Appium server and a mocked API, on WebdriverIO 8, 9 and 10.
 

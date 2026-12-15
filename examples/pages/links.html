@@ -11,3 +11,4 @@
 const show = () => { const h = location.hash.slice(1); document.getElementById('page').textContent = h === 'terms' ? 'Terms of Service page' : h === 'privacy' ? 'Privacy Policy page' : h === 'continued' ? 'Continued' : 'Create account'; document.getElementById('form').style.display = h ? 'none' : '' }
 addEventListener('hashchange', show); show()
 </script>
+<script>addEventListener('hashchange', () => fetch('/hit?h=' + encodeURIComponent(location.hash.slice(1))).catch(() => {}))</script>

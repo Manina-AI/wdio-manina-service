@@ -154,7 +154,7 @@ Android 16 模拟器（1080 x 2400），Appium 3 + UiAutomator2，WebdriverIO 10
 - `maninaTap('Cancel button')` 关掉了挡住搜索框的键盘教程面板；`$('manina=Search settings text field at the top').setValue('wifi')` 输入成功。
 - 从主屏执行 `maninaAct('Open Settings and open the Display & touch page')`，4 步（打开设置、等待、点 Display & touch、完成）停在了这个页面。
 
-选择器 vs 描述，同一模拟器上 16 个目标（[测试报告](docs/test-report.zh-CN.md)）：Manina 点对 16 个；选择器在 7 个有标签的原生目标上是对的，9 个网页和 canvas 目标找不到（Chrome 把整个页面暴露成一个节点）。真机结果：待补。
+选择器 vs 描述，同一模拟器上 16 个目标（[测试报告](docs/test-report.zh-CN.md)）：Manina 点对 16 个；选择器在 7 个有标签的原生目标上是对的，9 个网页和 canvas 目标找不到（Chrome 把整个页面暴露成一个节点）。在我们的 Android 13 测试机上（17 个目标，[测试报告](docs/test-report.zh-CN.md#真机)）：Manina 对 16 个、错 1 个，错的是一个折成两行的链接，文字选择器在它上面也错了；选择器对 9 个（其中 3 个只能按位置），7 个 canvas 目标够不着。每次定位模型用时中位数 146 ms；从我们亚洲的电脑往返中位数 1.5 s。
 
 单元测试在假的 Appium 服务器和模拟的 API 上跑每个命令，覆盖 WebdriverIO 8、9、10。
 

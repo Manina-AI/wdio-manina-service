@@ -18,3 +18,4 @@ c.addEventListener('click', (e) => {
 })
 function out(t) { document.getElementById('out').textContent = 'You tapped ' + t; location.hash = t.replace(/ /g, '-') }
 </script>
+<script>addEventListener('hashchange', () => fetch('/hit?h=' + encodeURIComponent(location.hash.slice(1))).catch(() => {}))</script>
