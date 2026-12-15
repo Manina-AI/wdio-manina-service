@@ -133,6 +133,7 @@ for (const t of targets) {
     row.ms = { wall, locate: hit.ms.locate, server: hit.ms.server }
     row.description = t.description
     row.selectorUsed = t.selector
+    if (t.positional) row.positional = true // the selector picks the element by its position only
     console.log(JSON.stringify(row))
     appendFileSync(rowsFile, JSON.stringify(row) + '\n')
     done.push(row)
